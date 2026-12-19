@@ -1,0 +1,34 @@
+/* Senja Wings page shell: the canvas is the whole game, letterboxed
+   on a deep dusk backdrop so it reads well at any window size. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #14102b;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+#stage {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #3b2a63 0%, #211842 55%, #14102b 100%);
+}
+#sky {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: auto;
+  aspect-ratio: 16 / 9;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 190, 120, 0.18);
+  background: #2a1e4f;
+}
+#fallback {
+  display: none;
+  color: #ffd9a8;
+  max-width: 34rem;
+  text-align: center;
+  line-height: 1.5;
+}
+.no-canvas #sky { display: none; }
+.no-canvas #fallback { display: block; }
